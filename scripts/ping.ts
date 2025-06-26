@@ -3,7 +3,7 @@ import { PrismaClient } from '@prisma/client';
 
 const prisma = new PrismaClient();
 
-const main = async () => {
+const ping = async () => {
   try {
     await prisma.$queryRaw`SELECT 1`;
     console.log('✅ Ping Neon DB successful.');
@@ -15,4 +15,4 @@ const main = async () => {
   }
 };
 
-main();
+ping();
