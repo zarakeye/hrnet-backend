@@ -6,19 +6,40 @@ import morganMiddleware from './middlewares/morgan.middleware';
 import errorMiddleware from './middlewares/error.middleware';
 import authRoutes from './routes/auth.route';
 import userRoutes from './routes/user.route';
+import employeeRoutes from './routes/employee.route';
 import morgan from 'morgan';
+import cors from 'cors';
+
 
 const app = express();
+
+app.use(cors({
+  // origin: 'http://localhost:5173',
+  origin: process.env.NODE_ENV === 'development' ? 'http://localhost:5173' : 'https://h-rnet-flame.vercel.app/',
+  credentials: true
+}));
+
 app.use(morgan('dev'));
 
 app.use(helmet());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
+
+// 🚫 Désactive le cache navigateur pour les routes API
+app.use((_, res, next) => {
+  res.set('Cache-Control', 'no-store');
+  next();
+});
+
 app.use(morganMiddleware);
 
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
+app.use('/api/employees', employeeRoutes);
+app.get('/ping', (_, res) => {
+  res.status(200).send('pong')
+});
 
 app.get('/', (_, res) => {
   res.send('✅ API Backend opérationnelle');

@@ -1,10 +1,13 @@
 // Fichier: src/routes/user.routes.ts
 import { Router } from 'express';
-import { protect } from '../middlewares/auth.middleware';
+import * as controller from '../controllers/employee.controller';
 
 const router = Router();
-router.get('/profile', protect, (req, res) => {
-  res.json((req as any).user);
-});
+
+router.post('/', controller.create);
+router.get('/', controller.getAll);
+router.get('/:id', controller.getById);
+router.patch('/:id', controller.update);
+router.delete('/:id', controller.remove);
 
 export default router;
