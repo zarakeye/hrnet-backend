@@ -2,7 +2,7 @@ import app from './app';
 import config from './config/config';
 import prisma from './prisma/client';
 
-const PORT = config.port || 5000;
+const PORT = config.port || 5378;
 
 const startServer = async () => {
   try {
