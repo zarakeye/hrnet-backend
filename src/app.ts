@@ -12,7 +12,7 @@ import cors from 'cors';
 
 
 const app = express();
-const allowedOrigins = process.env.NODE_ENV === 'development' ? ['http://localhost:5173'] : ['https://h-rnet-flame.vercel.app/'];
+const allowedOrigins = process.env.NODE_ENV === 'development' ? [`${process.env.DEVELOPMENT_ORIGIN}`] : [`${process.env.PRODUCTION_ORIGIN}`];
 
 app.use(cors({
   // origin: 'http://localhost:5173',
