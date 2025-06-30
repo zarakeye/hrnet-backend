@@ -15,9 +15,12 @@ const app = express();
 
 app.use(cors({
   // origin: 'http://localhost:5173',
-  origin: process.env.NODE_ENV === 'development' ? 'http://localhost:5173' : 'https://h-rnet-flame.vercel.app/',
-  credentials: true
+  origin: process.env.NODE_ENV === 'development' ? process.env.DEV_ORIGIN : process.env.PROD_ORIGIN,
+  credentials: true,
 }));
+
+console.log('Node environment:', process.env.NODE_ENV);
+
 
 app.use(morgan('dev'));
 
