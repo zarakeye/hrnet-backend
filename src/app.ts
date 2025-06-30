@@ -38,6 +38,11 @@ app.use((_, res, next) => {
 
 app.use(morganMiddleware);
 
+app.use((req, res, next) => {
+  console.log('Origin:', req.headers.origin);
+  next();
+});
+
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/employees', employeeRoutes);
