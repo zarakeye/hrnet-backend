@@ -14,6 +14,8 @@ export const getEmployeeById = async (id: string) => {
 };
 
 export const updateEmployee = async (id: string, data: UpdateEmployeeInput) => {
+  console.log("Update ID: ", id);
+  console.log("Update Data: ", data);
   return await prisma.employee.update({ where: { id }, data });
 };
 
