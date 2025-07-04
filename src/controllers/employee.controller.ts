@@ -58,15 +58,20 @@ export const create = async (req: Request, res: Response) => {
  * @returns {Response} 200 with updated employee data, or 400 with validation error message
  */
 export const update = async (req: Request, res: Response) => {
-  const parsed = updateEmployeeSchema.safeParse(req.body);
+  try {
+    const parsed = updateEmployeeSchema.safeParse(req.body);
 
-  if (!parsed.success) {
-    res.status(400).json({ message: parsed.error });
-    return;
+    if (!parsed.success) {
+      res.status(400).json({ message: parsed.error });
+      return;
+    }
+
+    const updated = await service.updateEmployee(req.params.id, parsed.data);
+    res.json(updated);
+  } catch (error) {
+    console.error("Error during employee update: ", error);
+    res.status(500).json({ message: 'Internal Server Error' });
   }
-
-  const updated = await service.updateEmployee(req.params.id, parsed.data);
-  res.json(updated);
 }
 
 /**
