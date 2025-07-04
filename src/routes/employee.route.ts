@@ -6,7 +6,7 @@ const router = Router();
 router.post('/new', controller.create);
 router.get('/', controller.getAll);
 router.get('/:id', controller.getById);
-router.patch('/patch/:id', controller.update);
-router.delete('/delete/:id', controller.remove);
+router.patch('/:id', controller.update);
+router.delete('/:id', controller.remove);
 
 export default router;
