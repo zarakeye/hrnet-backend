@@ -62,14 +62,15 @@ export const update = async (req: Request, res: Response) => {
     const parsed = updateEmployeeSchema.safeParse(req.body);
 
     if (!parsed.success) {
-      res.status(400).json({ message: parsed.error });
+      console.error("❌ Validation error: ", parsed.error.format());
+      res.status(400).json({ message: parsed.error.format() });
       return;
     }
 
     const updated = await service.updateEmployee(req.params.id, parsed.data);
-    res.json(updated);
+    res.status(200).json(updated);
   } catch (error) {
-    console.error("Error during employee update: ", error);
+    console.error("❌ Error during employee update: ", error);
     res.status(500).json({ message: 'Internal Server Error' });
   }
 }
