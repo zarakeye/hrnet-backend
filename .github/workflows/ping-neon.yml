@@ -2,7 +2,7 @@ name: 🔄 Ping Neon Database
 
 on:
   schedule:
-    - cron: "*/15 * * * *" # Toutes les 30 minutes (UTC)
+    - cron: "*/4 * * * *" # Toutes les 30 minutes (UTC)
   workflow_dispatch: # permet de le déclencher manuellement
 
 jobs:

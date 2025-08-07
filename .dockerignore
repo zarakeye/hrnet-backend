@@ -1,0 +1,11 @@
+# .dockerignore
+node_modules
+.git
+.env
+Dockerfile
+docker-compose*
+npm-debug.log
+.DS_Store
+dist
+# **/*.ts
+# **/__tests__

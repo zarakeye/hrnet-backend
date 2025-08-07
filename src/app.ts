@@ -46,12 +46,17 @@ app.use((req, res, next) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/employees', employeeRoutes);
-app.get('/ping', (_, res) => {
-  res.status(200).send('pong')
-});
+// app.get('/ping', (_, res) => {
+//   res.status(200).send('pong')
+// });
 
 app.get('/', (_, res) => {
   res.send('✅ API Backend opérationnelle');
+});
+
+// Route de santé pour Fly.io
+app.get('/health', (req, res) => {
+  res.status(200).send('OK');
 });
 
 app.use(errorMiddleware);
