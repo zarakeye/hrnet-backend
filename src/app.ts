@@ -22,7 +22,10 @@ const allowedOrigins = process.env.NODE_ENV === 'development' ? [`${process.env.
 
 app.use(cors({
   // origin: 'http://localhost:5173',
-  origin: allowedOrigins,
+  origin: [
+    'https://h-rnet-flame.vercel.app',
+    'http://localhost:5173'
+  ],
   credentials: true,
 }));
 
