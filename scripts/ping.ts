@@ -1,18 +1,18 @@
-// scripts/ping.ts
-import { PrismaClient } from '@prisma/client';
+import { PrismaClient } from "@prisma/client";
 
 const prisma = new PrismaClient();
 
-const ping = async () => {
+async function main() {
   try {
-    await prisma.$queryRaw`SELECT 1`;
-    console.log('✅ Ping Neon DB successful.');
+    const result = await prisma.$queryRaw`SELECT 1`;
+    console.log('✅ Ping successful. Result: ', result);
+    process.exit(0);
   } catch (error) {
-    console.error('❌ Ping Neon DB failed:', error);
+    console.error('❌ Ping failed: ', error);
     process.exit(1);
   } finally {
     await prisma.$disconnect();
   }
-};
+}
 
-ping();
+main();

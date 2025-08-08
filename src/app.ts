@@ -9,9 +9,13 @@ import userRoutes from './routes/user.route';
 import employeeRoutes from './routes/employee.route';
 import morgan from 'morgan';
 import cors from 'cors';
+import { startNeonKeepAlive } from './keepAlive';
 
 
 const app = express();
+
+startNeonKeepAlive();
+
 const allowedOrigins = process.env.NODE_ENV === 'development' ? [`${process.env.DEVELOPMENT_ORIGIN}`] : [`${process.env.PRODUCTION_ORIGIN}`];
 
 app.use(cors({
