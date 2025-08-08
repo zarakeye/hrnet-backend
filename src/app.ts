@@ -10,11 +10,13 @@ import employeeRoutes from './routes/employee.route';
 import morgan from 'morgan';
 import cors from 'cors';
 import { startNeonKeepAlive } from './keepAlive';
-
+import { PrismaClient } from '@prisma/client';
 
 const app = express();
 
 startNeonKeepAlive();
+
+const prisma = new PrismaClient();
 
 const allowedOrigins = process.env.NODE_ENV === 'development' ? [`${process.env.DEVELOPMENT_ORIGIN}`] : [`${process.env.PRODUCTION_ORIGIN}`];
 
@@ -50,9 +52,15 @@ app.use((req, res, next) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/employees', employeeRoutes);
-// app.get('/ping', (_, res) => {
-//   res.status(200).send('pong')
-// });
+app.get('/api/health', async (req, res) => {
+  try {
+    // Requête ultra-rapide pour vérifier la connexion
+    await prisma.$queryRaw`SELECT 1`;
+    res.status(200).json({ status: 'active', timestamp: new Date() });
+  } catch (error) {
+    res.status(503).json({ status: 'waking', error: 'Database is starting' });
+  }
+});
 
 app.get('/', (_, res) => {
   res.send('✅ API Backend opérationnelle');
