@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import { encryptionService } from '../sevices/encryption.service';
+import { encryptionService } from '../services/encryption.service';
 import { cacheRepository } from '../repositories/cache.repository';
 
 export const getCache = async (req: Request, res: Response) => {

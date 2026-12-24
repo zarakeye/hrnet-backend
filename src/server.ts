@@ -1,10 +1,8 @@
 import app from './app';
 import config from './config/config';
 import prisma from './prisma/client';
-import net from 'net';
 
 const PORT = Number(config.port);
-console.log("🛜 PORT CONFIGURÉ:", PORT);
 
 // Nouvelle fonction pour vérifier la disponibilité de PostgreSQL
 const waitForPostgres = async (maxAttempts = 10, delay = 5000) => {
@@ -42,55 +40,14 @@ const startServer = async () => {
     await waitForPostgres();
 
     // Lancer le serveur Express
-    const server = app.listen(PORT, '0.0.0.0', () => {
-      console.log(`🚀 Serveur lancé sur http://localhost:${PORT}`);
-
-      server.getConnections((err, count) => {
-        if (err) console.error("Erreur de connexion:", err);
-        else console.log(`🔌 Connexions actives: ${count}`);
-      });
-
-      const address = server.address();
-      console.log("📡 SERVEUR ÉCOUTE SUR:", address);
+    app.listen(PORT, '0.0.0.0', () => {
+      console.log(`🚀 Serveur lancé sur le port ${PORT}`);
     });
   } catch (error) {
     console.error("❌ Erreur lors du démarrage du serveur :", error);
     process.exit(1);
   }
 };
-
-// const startServer = async () => {
-//   try {
-//     console.log("📡 Tentative de connexion à la base de données...");
-//     await prisma.$connect().catch((error: any) => {
-//       console.error("❌ Erreur de connexion à la base de données :", {
-//         message: error.message,
-//         code: error.code,
-//         meta: error.meta,
-//       });
-//       process.exit(1);
-//     });
-//     console.log("✅ Connexion à PostgreSQL établie.");
-
-//     const server = app.listen(PORT, '0.0.0.0', () => {
-//       console.log(`🚀 Serveur lancé sur http://localhost:${PORT}`);
-
-//       // Vérification des ports ouverts
-//       server.getConnections((err, count) => {
-//         console.log(`🔌 Connexions actives: ${count}`);
-//       });
-
-//       // Liste des ports en écoute
-//       net.createServer().listen(0, '0.0.0.0', () => {
-//         const address = server.address();
-//         console.log("📡 SERVEUR ÉCOUTE SUR:", address);
-//       });
-//     });
-//   } catch (error) {
-//     console.error("❌ Erreur lors du démarrage du serveur :", error);
-//     process.exit(1); // quitte proprement l'app si échec
-//   }
-// };
 
 // Gestion des erreurs globales
 process.on('unhandledRejection', (reason) => {

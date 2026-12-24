@@ -1,5 +1,5 @@
 import { PrismaClient } from "@prisma/client";
-import { EncryptedData } from "../sevices/encryption.service";
+import { EncryptedData } from "../services/encryption.service";
 
 const prisma = new PrismaClient();
 

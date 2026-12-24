@@ -1,7 +1,6 @@
 import { Request, Response } from 'express';
-import * as service from '../sevices/employee.service';
+import * as service from '../services/employee.service';
 import { employeeSchema, updateEmployeeSchema } from '../schemas/employee.schema';
-import { time } from 'console';
 
 /**
  * Get all employees
@@ -10,7 +9,6 @@ import { time } from 'console';
  */
 export const getAll = async (req: Request, res: Response): Promise<void> => {
   const employees = await service.getAllEmployees();
-  console.log(employees);
   res.json(employees || []);
 }
 
@@ -106,9 +104,7 @@ export const remove = async (req: Request, res: Response): Promise<void> => {
  */
 export const getLastUpdate = async (req: Request, res: Response): Promise<void> => {
   try {
-    console.log('getLastUpdate endpoint called');
     const lastUpdate = await service.getLastUpdateTimestamp();
-    console.log('Last update timestamp from DB:', lastUpdate);
 
     res.setHeader('Content-Type', 'application/json');
     res.json({

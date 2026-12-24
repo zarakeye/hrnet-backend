@@ -10,7 +10,6 @@
     "generate": "prisma generate",
     "db-push": "prisma db push",
     "migrate": "prisma migrate dev",
-    "ping": "tsx src/prisma/ping.ts",
     "start": "node dist/server.js",
     "prestart": "npm run generate"
   },
@@ -23,7 +22,6 @@
     "bcryptjs": "^3.0.2",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.5",
-    "crypto": "^1.0.1",
     "dotenv": "^16.5.0",
     "express": "^5.1.0",
     "express-rate-limit": "^8.1.0",
