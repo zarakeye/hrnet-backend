@@ -7,11 +7,13 @@
 generator client {
   provider = "prisma-client-js"
   // output   = "../src/generated/prisma"
+  // previewFeatures = ["pgbouncer"]
 }
 
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
+  directUrl =env("DATABASE_DIRECT_URL")
 }
 
 model User {
@@ -38,6 +40,20 @@ model Employee {
   department  String
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+}
+
+model EncryptedCache {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  encryptedData String  @map("encrypted_data")
+  iv        String
+  authTag   String   @map("auth_tag")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  expiresAt DateTime? @map("expires_at")
+
+  @@map("encrypted_cache")
+  @@index([expiresAt])
 }
 
 enum Role {

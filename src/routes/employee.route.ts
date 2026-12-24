@@ -9,4 +9,7 @@ router.get('/:id', controller.getById);
 router.patch('/:id', controller.update);
 router.delete('/:id', controller.remove);
 
+// Nouvelle route pour le timestamp de dernière mise à jour
+router.get('/meta/last-update', controller.getLastUpdate);
+
 export default router;

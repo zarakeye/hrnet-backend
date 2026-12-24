@@ -14,5 +14,13 @@ export const employeeSchema = z.object({
 
 export const updateEmployeeSchema = employeeSchema.partial();
 
+// Schéma pour la réponse avec les champs complets
+export const employeeResponseSchema = employeeSchema.extend({
+  id: z.string(),
+  updatedAt: z.string().datetime(),
+  createdAt: z.string().datetime(),
+})
+
 export type CreateEmployeeInput = z.infer<typeof employeeSchema>;
 export type UpdateEmployeeInput = z.infer<typeof updateEmployeeSchema>;
+export type EmployeeResponse = z.infer<typeof employeeResponseSchema>;

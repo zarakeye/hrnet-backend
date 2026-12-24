@@ -3,3 +3,12 @@ node_modules
 .env
 
 /src/generated/prisma
+
+# --- portfolio : fichiers hors git ---
+# Code compilé : reconstruit par le Dockerfile (npm run build).
+dist/
+# Variables d'environnement : jamais dans git ; .env.example donne leurs noms.
+.env*
+!.env.example
+.DS_Store
+*.zip

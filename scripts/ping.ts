@@ -2,17 +2,17 @@ import { PrismaClient } from "@prisma/client";
 
 const prisma = new PrismaClient();
 
-async function main() {
+setInterval(async () => {
   try {
-    const result = await prisma.$queryRaw`SELECT 1`;
-    console.log('✅ Ping successful. Result: ', result);
+    const result = await prisma.$executeRaw`
+      SELECT * FROM Employee
+      ORDER BY RANDOM()
+      LIMIT 1
+    `;
+    console.log('✅ Keep-alive successful. Result: ', result);
     process.exit(0);
   } catch (error) {
-    console.error('❌ Ping failed: ', error);
+    console.error('❌ Keep-alive failed: ', error);
     process.exit(1);
-  } finally {
-    await prisma.$disconnect();
   }
-}
-
-main();
+}, 4 * 60 * 1000);

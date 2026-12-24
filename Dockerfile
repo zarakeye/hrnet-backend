@@ -1,57 +1,58 @@
-## Etape de build
+########################################
+# 1) Build stage : installer, compiler, générer et pruner
+########################################
 FROM node:20-alpine AS builder
 
-# Set working directory
 WORKDIR /app
 
-# 1. Copy files of dependencies defintion
+# Installer les dépendances système pour Prisma
+RUN apk add --no-cache openssl python3 make g++
+
+# Copier d’abord les définitions de dépendances
 COPY package*.json ./
 COPY prisma ./prisma/
 
-# 2. Install dependencies
-RUN npm ci
+# Installer toutes les dépendances (y compris les devDependencies)
+RUN npm install --include=dev
 
-# 3. Copy source code
+# Copier le code source et compiler + générer le client Prisma
 COPY . .
+RUN npm run build \
+ && npm run generate \
+ && npm prune --omit=dev
 
-# 4. Compile TS
-RUN npm run build
-
-# 5. Generate prisma client
-RUN npm run generate
-
-# 6. Clean non-necessary files
-# RUN rm -rf src node_modules/@types
-
-## Final stage
+########################################
+# 2) Production stage : runtime minimal
+########################################
 FROM node:20-alpine
 
-# Install system dependencies for Prisma
+# Installer les binaires système nécessaires
 RUN apk add --no-cache openssl dumb-init
 
-# Create a non-root user and group
-RUN addgroup -S appgroup && adduser -S appuser -G appgroup
+# Créer un utilisateur non-root
+RUN addgroup -S appgroup \
+ && adduser -S appuser -G appgroup
 
-# Set working directory
 WORKDIR /app
 
-# 1. Copy files of dependencies
-COPY package*.json ./
-
-# 2. Install ONLY production dependencies
-RUN npm ci --omit=dev
-
-# 3. Copy the builder artifacts
-COPY --from=builder --chown=appuser:appgroup /app/package*.json ./
+# Copier uniquement ce qui est utile en prod (avec bons owners)
 COPY --from=builder --chown=appuser:appgroup /app/dist ./dist
 COPY --from=builder --chown=appuser:appgroup /app/node_modules ./node_modules
 COPY --from=builder --chown=appuser:appgroup /app/prisma ./prisma
+COPY --from=builder --chown=appuser:appgroup /app/package*.json ./
 
-# 4. Security config
+# Copier le script de démarrage
+COPY --chown=appuser:appgroup start.sh ./
+
+RUN chmod +x start.sh
+
+# Bascule en utilisateur non-root
 USER appuser
 
-# 5. Expose port
+# Exposer le port configuré dans votre .env (5000 par défaut)
 EXPOSE 3000
 
-# 6. Start the application
-CMD ["dumb-init", "npm", "start"]
+# Utiliser dumb-init pour un PID 1 propre et lancer l'app
+ENTRYPOINT ["dumb-init", "--"]
+#CMD ["node", "dist/server.js"]
+CMD ["./start.sh"]

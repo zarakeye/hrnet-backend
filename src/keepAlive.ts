@@ -13,10 +13,11 @@ export const startNeonKeepAlive = () => {
 
 const pingNeon = async () => {
   try {
-    await prisma.$queryRaw`SELECT 1`;
-    console.log('✅ Neon keep-alive executed at ', new Date().toISOString());
+    const result = await prisma.$executeRaw`SELECT 1`;
+    console.log('✅ Keep-alive successful. Result: ', result);
+    process.exit(0);
   } catch (error) {
-    console.error('❌ Neon keep-alive failed: ', error);
+    console.error('❌ Keep-alive failed: ', error);
     process.exit(1);
   }
 };

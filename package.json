@@ -1,5 +1,5 @@
 {
-  "name": "hrnet-backend",
+  "name": "hrnet",
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
@@ -8,20 +8,25 @@
     "dev": "tsx src/server.ts",
     "build": "tsc",
     "generate": "prisma generate",
+    "db-push": "prisma db push",
+    "migrate": "prisma migrate dev",
     "ping": "tsx src/prisma/ping.ts",
-    "start": "node dist/server.js"
+    "start": "node dist/server.js",
+    "prestart": "npm run generate"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
-    "@prisma/client": "latest",
+    "@prisma/client": "^6.14.0",
     "bcryptjs": "^3.0.2",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.5",
+    "crypto": "^1.0.1",
     "dotenv": "^16.5.0",
     "express": "^5.1.0",
+    "express-rate-limit": "^8.1.0",
     "helmet": "^8.1.0",
     "http-errors": "^2.0.0",
     "jsonwebtoken": "^9.0.2",
@@ -39,7 +44,7 @@
     "@types/ms": "^2.1.0",
     "@types/node": "^24.0.4",
     "nodemon": "^3.1.10",
-    "prisma": "^6.10.1",
+    "prisma": "^6.14.0",
     "ts-node": "^10.9.2",
     "tsx": "^4.20.3",
     "typescript": "^5.8.3"
