@@ -51,7 +51,7 @@ prisma/
 | `GET` | `/api/health` | Santé : répond `active` seulement si la base répond |
 | `POST` | `/api/auth/login` | Échange le mot de passe de l'application contre un jeton (limité à 10 essais par quart d'heure) |
 | `GET` | `/api/auth/verify` | Vérifie un jeton |
-| `GET` | `/api/employees` | Liste des employés |
+| `GET` | `/api/employees` | Liste des employés (jeton requis, comme toutes les routes `/api/employees`) |
 | `GET` | `/api/employees/:id` | Un employé |
 | `POST` | `/api/employees/new` | Création (corps validé par Zod) |
 | `PATCH` | `/api/employees/:id` | Modification partielle |
@@ -104,6 +104,9 @@ incohérente.
 - **Une configuration validée et centralisée** : voir plus haut.
 - **Aucun secret dans les journaux.** Ni les en-têtes, ni les jetons ne sont écrits. Les
   erreurs 500 sont journalisées côté serveur, et le client ne reçoit qu'un message générique.
+- **Les données protégées.** Toutes les routes `/api/employees` exigent un jeton. Sans jeton,
+  l'API répond 401 ; avec un jeton expiré ou falsifié, 403. Le front se déconnecte alors et
+  redemande le mot de passe.
 - **La connexion protégée** : comparaison du mot de passe en temps constant
   (`crypto.timingSafeEqual`), et limite de débit par adresse IP. Derrière le proxy,
   `trust proxy` donne la vraie adresse du client.
@@ -112,9 +115,6 @@ incohérente.
 
 ## Limites connues
 
-- **Les routes des employés ne sont pas protégées.** Le front envoie un jeton, mais l'API ne le
-  vérifie pas encore sur `/api/employees`. C'est la prochaine correction : l'ajouter côté API, et
-  adapter le front.
 - **L'authentification repose sur un mot de passe unique partagé** (`CACHE_PASSWORD`). Le modèle
   `User` du schéma prépare des comptes individuels avec des rôles, mais ils ne sont pas encore
   utilisés.

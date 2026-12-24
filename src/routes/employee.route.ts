@@ -1,7 +1,11 @@
 import { Router } from 'express';
 import * as controller from '../controllers/employee.controller';
+import { authenticateToken } from '../middlewares/auth.middleware';
 
 const router = Router();
+
+// Toutes les routes des employés exigent un jeton valide (obtenu par /api/auth/login).
+router.use(authenticateToken);
 
 router.post('/new', controller.create);
 router.get('/', controller.getAll);
