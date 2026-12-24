@@ -10,6 +10,7 @@ import employeeRoutes from './routes/employee.route';
 import cacheRoutes from './routes/cache.route';
 import prisma from './prisma/client';
 import { cacheRepository } from './repositories/cache.repository';
+import config from './config/config';
 
 const app = express();
 
@@ -17,11 +18,9 @@ const app = express();
 // Sans cela, la limite de débit verrait toutes les requêtes venir du proxy.
 app.set('trust proxy', 1);
 
+// Origines autorisées : PRODUCTION_ORIGIN et DEVELOPMENT_ORIGIN (voir config).
 app.use(cors({
-  origin: [
-    'https://h-rnet-flame.vercel.app',
-    'http://localhost:5173'
-  ],
+  origin: config.corsOrigins,
   credentials: true,
   optionsSuccessStatus: 200
 }));

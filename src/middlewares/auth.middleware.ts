@@ -18,13 +18,8 @@ export const authenticateToken = (req: Request, res: Response, next: NextFunctio
     return res.status(401).json({ error: 'Access token is missing' });
   }
 
-  const secret = config.jwtSecret;
-  if (!secret) {
-    return res.status(500).json({ error: 'JWT secret is not configured' });
-  }
-
   try {
-    (req as AuthenticatedRequest).user = jwt.verify(token, secret);
+    (req as AuthenticatedRequest).user = jwt.verify(token, config.jwtSecret);
     next();
   } catch {
     return res.status(403).json({ error: 'Invalid or expired access token' });

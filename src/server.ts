@@ -2,7 +2,7 @@ import app from './app';
 import config from './config/config';
 import prisma from './prisma/client';
 
-const PORT = Number(config.port);
+const PORT = config.port;
 
 // Nouvelle fonction pour vérifier la disponibilité de PostgreSQL
 const waitForPostgres = async (maxAttempts = 10, delay = 5000) => {

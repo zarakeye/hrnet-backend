@@ -1,4 +1,5 @@
 import crypto from 'crypto';
+import config from '../config/config';
 
 export interface EncryptedData {
   encrypted: string;
@@ -8,18 +9,8 @@ export interface EncryptedData {
 
 export const EncryptionService = () => {
   const algorithm = 'aes-256-gcm';
-  // Clé stockée de manière sécurisée côté serveur
-  const encryptioney = process.env.ENCRYPTION_KEY;
-
-  if (!encryptioney) {
-    throw new Error('ENCRYPTION_KEY env var is not defined');
-  }
-
-  const key = Buffer.from(encryptioney, 'hex');
-
-  if (key.length !== 32) {
-    throw new Error('Encryption key must be 32 bytes long (256 bits)');
-  }
+  // Clé AES-256 de 32 octets, validée au démarrage (voir config).
+  const key = Buffer.from(config.encryptionKey, 'hex');
 
   const encrypt = (data: string): EncryptedData => {
     const iv = crypto.randomBytes(16)
