@@ -16,9 +16,7 @@ const envSchema = z
     JWT_SECRET: z.string().min(1),
     JWT_EXPIRE: z.string().default('24h'),
     // Mot de passe unique de l'application, échangé contre un jeton à la connexion.
-    CACHE_PASSWORD: z.string().min(1),
-    // Clé AES-256 : 32 octets écrits en hexadécimal (64 caractères).
-    ENCRYPTION_KEY: z.string().regex(/^[0-9a-fA-F]{64}$/, 'doit faire 64 caractères hexadécimaux'),
+    APP_PASSWORD: z.string().min(1),
     // Origines autorisées à appeler l'API depuis un navigateur (CORS).
     PRODUCTION_ORIGIN: z.string().url().optional(),
     DEVELOPMENT_ORIGIN: z.string().url().optional(),
@@ -44,7 +42,6 @@ export default {
   databaseUrl: env.DATABASE_URL,
   jwtSecret: env.JWT_SECRET,
   jwtExpire: env.JWT_EXPIRE as StringValue,
-  cachePassword: env.CACHE_PASSWORD,
-  encryptionKey: env.ENCRYPTION_KEY,
+  appPassword: env.APP_PASSWORD,
   corsOrigins: [env.PRODUCTION_ORIGIN, env.DEVELOPMENT_ORIGIN].filter((o): o is string => Boolean(o)),
 };

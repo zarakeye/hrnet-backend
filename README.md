@@ -35,7 +35,6 @@ src/
 ├── routes/            URL → contrôleur (et middlewares propres à la route)
 ├── controllers/       lecture et validation de la requête, forme de la réponse
 ├── services/          logique métier
-├── repositories/      accès aux données hors Prisma direct (cache)
 ├── schemas/           schémas Zod des corps de requête
 ├── middlewares/       authentification, erreurs, journal des requêtes
 └── prisma/client.ts   client Prisma unique
@@ -57,7 +56,6 @@ prisma/
 | `PATCH` | `/api/employees/:id` | Modification partielle |
 | `DELETE` | `/api/employees/:id` | Suppression |
 | `GET` | `/api/employees/meta/last-update` | Date de la dernière modification, pour que le front sache s'il doit recharger |
-| `GET` `POST` `DELETE` | `/api/cache/:key` | Stockage de données chiffrées par le client (jeton requis) |
 
 ## Configuration
 
@@ -100,7 +98,9 @@ incohérente.
 - **Des migrations versionnées plutôt que `db push`.** La base a d'abord été construite avec
   `prisma db push`, sans historique. Pour passer aux migrations sans perdre de données, j'ai
   créé une migration de départ (`0_init`) générée à partir du schéma, puis je l'ai marquée
-  comme déjà appliquée sur la base existante (`prisma migrate resolve --applied`).
+  comme déjà appliquée sur la base existante (`prisma migrate resolve --applied`). La
+  migration suivante supprime la table de l'ancien cache chiffré côté serveur, devenu inutile :
+  le front chiffre désormais son cache lui-même, avec un mot de passe gardé en mémoire.
 - **Une configuration validée et centralisée** : voir plus haut.
 - **Aucun secret dans les journaux.** Ni les en-têtes, ni les jetons ne sont écrits. Les
   erreurs 500 sont journalisées côté serveur, et le client ne reçoit qu'un message générique.
@@ -115,7 +115,7 @@ incohérente.
 
 ## Limites connues
 
-- **L'authentification repose sur un mot de passe unique partagé** (`CACHE_PASSWORD`). Le modèle
+- **L'authentification repose sur un mot de passe unique partagé** (`APP_PASSWORD`). Le modèle
   `User` du schéma prépare des comptes individuels avec des rôles, mais ils ne sont pas encore
   utilisés.
 - **Pas encore de tests automatisés.** Les prochains seront écrits avec Vitest et supertest,

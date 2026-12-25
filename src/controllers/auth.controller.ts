@@ -23,7 +23,7 @@ export const login = async (req: Request, res: Response) => {
       return res.status(400).json({ error: 'Password is required' });
     }
 
-    if (!sameSecret(password, config.cachePassword)) {
+    if (!sameSecret(password, config.appPassword)) {
       console.log('Invalid password attempt');
       return res.status(401).json({ error: 'Invalid password' });
     }

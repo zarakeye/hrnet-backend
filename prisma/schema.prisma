@@ -42,20 +42,6 @@ model Employee {
   updatedAt   DateTime @updatedAt
 }
 
-model EncryptedCache {
-  id        String   @id @default(cuid())
-  key       String   @unique
-  encryptedData String  @map("encrypted_data")
-  iv        String
-  authTag   String   @map("auth_tag")
-  createdAt DateTime @default(now()) @map("created_at")
-  updatedAt DateTime @updatedAt @map("updated_at")
-  expiresAt DateTime? @map("expires_at")
-
-  @@map("encrypted_cache")
-  @@index([expiresAt])
-}
-
 enum Role {
   USER
   ADMIN

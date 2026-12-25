@@ -7,9 +7,7 @@ import morganMiddleware from './middlewares/morgan.middleware';
 import errorMiddleware from './middlewares/error.middleware';
 import authRoutes from './routes/auth.route';
 import employeeRoutes from './routes/employee.route';
-import cacheRoutes from './routes/cache.route';
 import prisma from './prisma/client';
-import { cacheRepository } from './repositories/cache.repository';
 import config from './config/config';
 
 const app = express();
@@ -39,7 +37,6 @@ app.use((_, res, next) => {
 app.use(morganMiddleware);
 
 app.use('/api/auth', authRoutes);
-app.use('/api/cache', cacheRoutes);
 app.use('/api/employees', employeeRoutes);
 
 // Santé de l'API : répond seulement si la base répond.
@@ -55,11 +52,6 @@ app.get('/api/health', async (_req, res) => {
 app.get('/', (_, res) => {
   res.send('✅ API Backend opérationnelle');
 });
-
-// Nettoyage périodique des entrées de cache expirées
-setInterval(() => {
-  cacheRepository.cleanupExpired().catch(console.error);
-}, 60 * 60 * 1000); // Toutes les heures
 
 // Dernier middleware : toute erreur non traitée devient une réponse JSON.
 app.use(errorMiddleware);
